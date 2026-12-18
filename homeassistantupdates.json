@@ -1,0 +1,20 @@
+[
+    {
+        "UpdateStageName": "Home Assistant Install",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "x86_64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd homeassistant && mkdir -p config tools python && V=\\\"{{HomeAssistantVersion}}\\\" && if [[ -n \\\"$V\\\" && ! \\\"$V\\\" =~ ^[0-9]+(\\\\.[0-9]+)*(b[0-9]+|rc[0-9]+|\\\\.dev[0-9]+)?$ ]]; then echo \\\"Invalid Home Assistant version format. Example: 2026.12.2\\\"; exit 1; fi; if [[ ! -x tools/uv ]]; then echo \\\"Installing uv\\\"; wget -qO- https://astral.sh/uv/install.sh | env UV_UNMANAGED_INSTALL=\\\"$PWD/tools\\\" UV_NO_MODIFY_PATH=1 sh >/dev/null 2>&1 || { echo \\\"Failed to install uv\\\"; exit 1; }; fi; export UV_PYTHON_INSTALL_DIR=\\\"$PWD/python\\\" UV_CACHE_DIR=\\\"$PWD/tools/cache\\\"; if [[ ! -x venv/bin/python3 ]]; then echo \\\"Creating Python 3.14 virtual environment\\\"; tools/uv venv --python 3.14 --seed venv || { echo \\\"Failed to create virtual environment\\\"; exit 1; }; fi; SPEC=homeassistant; [[ -n \\\"$V\\\" ]] && SPEC=\\\"homeassistant==$V\\\"; echo \\\"Installing $SPEC\\\"; tools/uv pip install --python venv/bin/python3 -U \\\"$SPEC\\\" || { echo \\\"Home Assistant install failed\\\"; exit 1; }; venv/bin/python3 -c \\\"import homeassistant.const as c; print('Home Assistant', c.__version__, 'installed')\\\"\"",
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Home Assistant Install",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSourceArch": "aarch64",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/bin/bash",
+        "UpdateSourceArgs": "-c \"cd homeassistant && mkdir -p config tools python && V=\\\"{{HomeAssistantVersion}}\\\" && if [[ -n \\\"$V\\\" && ! \\\"$V\\\" =~ ^[0-9]+(\\\\.[0-9]+)*(b[0-9]+|rc[0-9]+|\\\\.dev[0-9]+)?$ ]]; then echo \\\"Invalid Home Assistant version format. Example: 2026.12.2\\\"; exit 1; fi; if [[ ! -x tools/uv ]]; then echo \\\"Installing uv\\\"; wget -qO- https://astral.sh/uv/install.sh | env UV_UNMANAGED_INSTALL=\\\"$PWD/tools\\\" UV_NO_MODIFY_PATH=1 sh >/dev/null 2>&1 || { echo \\\"Failed to install uv\\\"; exit 1; }; fi; export UV_PYTHON_INSTALL_DIR=\\\"$PWD/python\\\" UV_CACHE_DIR=\\\"$PWD/tools/cache\\\"; if [[ ! -x venv/bin/python3 ]]; then echo \\\"Creating Python 3.14 virtual environment\\\"; tools/uv venv --python 3.14 --seed venv || { echo \\\"Failed to create virtual environment\\\"; exit 1; }; fi; SPEC=homeassistant; [[ -n \\\"$V\\\" ]] && SPEC=\\\"homeassistant==$V\\\"; echo \\\"Installing $SPEC\\\"; tools/uv pip install --python venv/bin/python3 -U \\\"$SPEC\\\" || { echo \\\"Home Assistant install failed\\\"; exit 1; }; venv/bin/python3 -c \\\"import homeassistant.const as c; print('Home Assistant', c.__version__, 'installed')\\\"\"",
+        "SkipOnFailure": false
+    }
+]

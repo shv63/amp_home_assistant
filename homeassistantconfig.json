@@ -1,0 +1,87 @@
+[
+    {
+        "DisplayName": "Verbose Logging",
+        "Category": "Home Assistant:home",
+        "Subcategory": "Server:dns:1",
+        "Description": "Enables verbose logging output to the console",
+        "Keywords": "verbose,log,debug",
+        "FieldName": "verbose",
+        "InputType": "checkbox",
+        "ParamFieldName": "verbose",
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "--verbose "
+        }
+    },
+    {
+        "DisplayName": "Debug Mode",
+        "Category": "Home Assistant:home",
+        "Subcategory": "Server:dns:1",
+        "Description": "Starts Home Assistant in debug mode",
+        "Keywords": "debug",
+        "FieldName": "debug",
+        "InputType": "checkbox",
+        "ParamFieldName": "debug",
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "--debug "
+        }
+    },
+    {
+        "DisplayName": "Safe Mode",
+        "Category": "Home Assistant:home",
+        "Subcategory": "Server:dns:1",
+        "Description": "Starts Home Assistant without custom integrations or YAML-defined packages. Useful for recovering from a broken configuration",
+        "Keywords": "safe,recovery",
+        "FieldName": "safe-mode",
+        "InputType": "checkbox",
+        "ParamFieldName": "safe-mode",
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "--safe-mode "
+        }
+    },
+    {
+        "DisplayName": "Skip Pip",
+        "Category": "Home Assistant:home",
+        "Subcategory": "Server:dns:1",
+        "Description": "Skips installing integration requirements on startup. Only enable this if you manage requirements yourself",
+        "Keywords": "pip,requirements",
+        "FieldName": "skip-pip",
+        "InputType": "checkbox",
+        "ParamFieldName": "skip-pip",
+        "DefaultValue": "",
+        "EnumValues": {
+            "False": "",
+            "True": "--skip-pip "
+        }
+    },
+    {
+        "DisplayName": "Custom Command Line Arguments",
+        "Category": "Home Assistant:home",
+        "Subcategory": "Server:dns:1",
+        "Description": "Extra command line arguments for hass. Don't repeat options already exposed in AMP's settings",
+        "Keywords": "custom,args,flags",
+        "FieldName": "CustomArgs",
+        "InputType": "text",
+        "ParamFieldName": "CustomArgs",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Home Assistant Version",
+        "Category": "Updates",
+        "Subcategory": "Server Updates:build:-1",
+        "Description": "Sets the [Home Assistant Core version](https://github.com/home-assistant/core/releases) to install. Format: 2026.12.2. Empty = latest release",
+        "Keywords": "version,release,update",
+        "FieldName": "HomeAssistantVersion",
+        "InputType": "text",
+        "ParamFieldName": "HomeAssistantVersion",
+        "DefaultValue": "",
+        "EnumValues": {},
+        "Placeholder": "2026.12.2"
+    }
+]
